@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Statut {{ ansible_hostname }}</title>
+</head>
+<body>
+    <h1>Environnement : {{ env_nom }}</h1>
+    <ul>
+        <li><strong>Nom du serveur :</strong> {{ ansible_hostname }}</li>
+        <li><strong>Rôle :</strong> {{ role_serveur }}</li>
+        <li><strong>Adresse IP :</strong> {{ ansible_default_ipv4.address | default(ansible_all_ipv4_addresses[0]) }}</li>
+        <li><strong>Système d'exploitation :</strong> {{ ansible_distribution }} {{ ansible_distribution_version }}</li>
+        <li><strong>Contact Exploitation :</strong> {{ admin_contact }}</li>
+    </ul>
+</body>
+</html>

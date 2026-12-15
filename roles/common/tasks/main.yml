@@ -1,0 +1,32 @@
+---
+- name: Créer le groupe exploitation
+  ansible.builtin.group:
+    name: exploit
+    state: present
+
+- name: Créer l'utilisateur admin_prod
+  ansible.builtin.user:
+    name: admin_prod
+    group: exploit
+    shell: /bin/bash
+    create_home: true
+    state: present
+
+- name: Créer le répertoire sécurisé de l'application
+  ansible.builtin.file:
+    path: /etc/mon_app
+    state: directory
+    owner: root
+    group: exploit
+    mode: '0750'
+
+- name: Déployer les variables d'environnement chiffrées (Vault)
+  ansible.builtin.copy:
+    content: |
+      DB_PASS={{ db_password }}
+      API_TOKEN={{ api_token }}
+    dest: /etc/mon_app/.env
+    owner: root
+    group: exploit
+    mode: '0640'
+  no_log: true

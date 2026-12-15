@@ -1,0 +1,29 @@
+---
+- name: Installer Nginx
+  ansible.builtin.dnf:
+    name: nginx
+    state: present
+
+- name: Déployer la page d'accueil dynamique
+  ansible.builtin.template:
+    src: index.html.j2
+    dest: /usr/share/nginx/html/index.html
+    owner: root
+    group: root
+    mode: '0644'
+
+- name: Déployer le fichier marqueur uniquement sur le nœud Primaire
+  ansible.builtin.copy:
+    content: "Noeud maitre actif\n"
+    dest: /usr/share/nginx/html/status.txt
+    mode: '0644'
+  when: role_serveur == "Primaire"
+
+- name: Déployer la configuration virtuelle Nginx
+  ansible.builtin.template:
+    src: site.conf.j2
+    dest: /etc/nginx/conf.d/mon_site.conf
+    owner: root
+    group: root
+    mode: '0644'
+  notify: Recharger Nginx

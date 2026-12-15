@@ -1,0 +1,5 @@
+# Clés SSH privées et mots de passe Vault
+id_ansible
+id_ansible.pub
+.vault_pass
+*.retry

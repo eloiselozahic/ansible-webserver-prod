@@ -1,0 +1,12 @@
+---
+- name: Provisioning complet des serveurs Web de Production
+  hosts: serveurs_web
+  become: true
+  vars_files:
+    - secrets.yml
+
+  roles:
+    - role: common
+    - role: nginx
+      vars:
+        port_web: 8088
